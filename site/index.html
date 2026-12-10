@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayghar · Instagram Grid</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wdth,wght@62..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<style>
+:root{
+  --wine:#5C0108;--oxblood:#33040A;--ink:#0F090A;--ink-2:#1A1012;--ivory:#F4ECDE;--ivory-2:#D9CDBD;--muted:#9C8F84;--gold:#AE8C5A;--line:rgba(244,236,222,.14);
+  --f-display:"Bodoni Moda",Didot,Georgia,serif;--f-caps:"Archivo","Arial Narrow",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-body:"Newsreader",Georgia,serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--ivory)}
+body{font-family:var(--f-body);font-size:18px;font-weight:380;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (min-width:700px){.wrap{padding:0 32px}}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:var(--f-display);font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:14px 0 0;text-wrap:balance}
+h1{font-size:clamp(2.8rem,8vw,5.6rem)} h2{font-size:clamp(2rem,4.5vw,3.1rem)}
+h1 em,h2 em{font-style:italic}
+p{margin:0;max-width:64ch;color:var(--ivory-2)}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+img{max-width:100%}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none;z-index:-1;mix-blend-mode:screen}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#73020c 0%,var(--wine) 45%,var(--oxblood) 100%);padding-top:28px;padding-bottom:56px;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-logo{display:block;margin:clamp(48px,9vw,110px) auto clamp(36px,6vw,72px);width:min(980px,100%);height:auto}
+.hero-line{display:flex;justify-content:center;gap:clamp(12px,3vw,40px);flex-wrap:wrap;text-align:center}
+.hero-line span{font-family:var(--f-caps);font-variation-settings:"wdth" 68;font-weight:500;letter-spacing:.42em;text-transform:uppercase;font-size:.8rem;color:var(--ivory)}
+.hero-line span+span::before{content:"\2726";color:var(--gold);margin-right:clamp(12px,3vw,40px);letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){.hero-logo{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:.0001;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}}
+.deboss{filter:url(#deboss)}
+.wine-card{background-color:#5f0410;background-image:var(--grain),radial-gradient(120% 90% at 30% 20%,#74101b,#5a030d 60%,#4a020a)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:5;background:rgba(15,9,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.tablist{display:flex;gap:6px}
+.tab{font:700 .9rem/1 var(--f-caps);font-variation-settings:"wdth" 70;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-2);background:none;border:1px solid var(--line);padding:12px 18px;cursor:pointer;border-radius:999px}
+.tab[aria-selected="true"]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.panel[hidden]{display:none}
+
+/* intro + phone */
+.lay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:start}
+.phone{background:#000;border-radius:38px;padding:24px 10px 12px;box-shadow:0 0 0 1px var(--line),0 40px 80px rgba(0,0,0,.5)}
+.pf{display:flex;gap:16px;align-items:center;padding:0 10px 12px}
+.av{width:70px;height:70px;border-radius:50%;flex:none;display:block;object-fit:cover}
+.avs{position:relative;width:70px;height:70px;flex:none}.avs .av{position:absolute;inset:0}.av2{animation:pfp 8s ease-in-out infinite;box-shadow:0 0 0 1px rgba(15,9,10,.12)}
+@keyframes pfp{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.pp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px;align-items:center;margin-top:36px}
+.pp img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}.pp img{max-width:240px}}
+.pf b{font:600 .95rem -apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+.stats{display:flex;gap:14px;margin-top:4px;font:400 .8rem -apple-system,"Helvetica Neue",Arial,sans-serif;color:#ddd}
+.stats strong{color:#fff;font-weight:600}
+.bio{padding:0 10px 14px;font:400 .82rem/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#e8e8e8}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.cell{aspect-ratio:3/4;overflow:hidden;background:var(--ink-2)}
+.cell{position:relative}.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell .pin{position:absolute;top:5px;right:5px;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6));transform:rotate(45deg)}
+.order ol{list-style:none;margin:22px 0 0;padding:0}
+.order li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.order li span:first-child{font-family:var(--f-mono);font-size:.8rem;color:var(--gold);letter-spacing:.08em}
+.order li b{font:700 .98rem var(--f-caps);font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:.04em;color:var(--ivory)}
+.order li em{color:var(--muted)}
+.order .phase{margin-top:26px}
+.note{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-left:2px solid var(--gold);font-size:.95rem}
+
+/* posts */
+.bar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px;margin-top:40px}
+.post{display:flex;flex-direction:column;gap:12px;min-width:0}
+.post img{width:100%;aspect-ratio:4/5;display:block;box-shadow:0 0 0 1px var(--line)}
+.post .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.role{font:700 .82rem var(--f-caps);font-variation-settings:"wdth" 70;letter-spacing:.06em;text-transform:uppercase}
+.cap{font-size:.98rem;line-height:1.5;min-height:3em}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 .74rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);background:none;border:1px solid rgba(244,236,222,.3);padding:11px 14px;min-height:40px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn:hover{border-color:var(--ivory)}
+.btn.solid{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ph{color:var(--gold)}
+.hls{display:flex;gap:14px;padding:4px 10px 16px;overflow:hidden}
+.hls div{display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;flex:none}
+.hls img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 1px #000,0 0 0 2.5px #3a3a3a}
+.hls span{font:400 .66rem -apple-system,"Helvetica Neue",Arial,sans-serif;color:#eee;white-space:nowrap}
+.hlrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
+.hlc{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.hlc img{width:100%;max-width:200px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:700px){.hlrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{border-top:1px solid var(--line);padding-block:56px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer img{width:260px;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ivory);color:var(--ink);font:500 .8rem var(--f-mono);letter-spacing:.08em;padding:12px 18px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr);gap:40px}.phone{max-width:420px;width:100%;margin:0 auto}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.posts{grid-template-columns:minmax(0,1fr)}.tab{padding:11px 14px}}
+
+/* light theme: an ivory page; the hero, the footer and the phone keep the brand's dark wine */
+:root{--line:rgba(15,9,10,.13);--gold-text:#7E5E2E;--paper:#F8F6F0;color-scheme:light;
+  --paper-tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='r' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' surfaceScale='1.6' lighting-color='white' result='l'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting><feColorMatrix in='l' result='hi' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.55 0 0 0 -0.396'/><feColorMatrix in='l' result='lo' values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .3  -0.55 0 0 0 0.396'/><feMerge><feMergeNode in='lo'/><feMergeNode in='hi'/></feMerge></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='r' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='3' seed='8' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' surfaceScale='2.4' lighting-color='white' result='l'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting><feColorMatrix in='l' result='hi' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.32 0 0 0 -0.2304'/><feColorMatrix in='l' result='lo' values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .3  -0.32 0 0 0 0.2304'/><feMerge><feMergeNode in='lo'/><feMergeNode in='hi'/></feMerge></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>")}
+html,body{background-color:var(--paper);background-image:var(--paper-tex);color:var(--ink)}
+p{color:#3A2C29}
+.mono{color:#6B5E57}
+.eyebrow,.ph,.order li span:first-child{color:var(--gold-text)}
+.tabs{background-color:rgba(248,246,240,.93);background-image:var(--paper-tex)}
+.order li b{color:var(--ink)}
+.order li em{color:#6B5E57}
+.note{background:rgba(255,255,255,.6);border-left-color:var(--wine)}
+.btn{color:var(--ink);border-color:rgba(15,9,10,.28)}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--wine);color:var(--ivory);border-color:var(--wine)}
+.btn.solid:hover{background:#73020c;border-color:#73020c}
+.btn:focus-visible,.tab:focus-visible{outline-color:var(--wine)}
+.phone{box-shadow:0 0 0 1px rgba(15,9,10,.2),0 30px 60px rgba(60,10,16,.22)}
+.toast{background:var(--ink);color:var(--ivory)}
+.hero .eyebrow,.hero .mono,footer .mono{color:var(--ivory)}
+.hero .btn,footer .btn{color:var(--ivory);border-color:rgba(244,236,222,.3)}
+
+/* the grid preview in a current iPhone (Pro, titanium): thin even bezels, Dynamic Island, status bar, side buttons */
+.phone{position:relative;padding:11px;border-radius:64px;background:linear-gradient(145deg,#9b958d 0%,#5c5853 18%,#3b3936 50%,#6d6862 82%,#a39d95 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 0 0 3px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.25),0 40px 80px rgba(60,10,16,.28)}
+.phone .screen{position:relative;background:#000;border-radius:53px;overflow:hidden;padding:0 0 26px;box-shadow:0 0 0 2px #050505}
+.phone i{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#4a4743,#8e8880)}
+.phone .btn-a{left:-3px;top:120px;height:30px}.phone .btn-v1{left:-3px;top:175px;height:56px}.phone .btn-v2{left:-3px;top:245px;height:56px}
+.phone .btn-p{right:-3px;left:auto;top:205px;height:88px;background:linear-gradient(270deg,#4a4743,#8e8880)}
+.sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:54px;padding:6px 30px 0 40px;color:#fff;font:600 1.02rem -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:34%;height:33px;border-radius:20px;background:#000;box-shadow:0 0 0 1px #111}
+.sb-i{display:flex;gap:6px;align-items:center}.sb-i svg{height:12px;width:auto;fill:#fff;stroke:#fff;stroke-width:0}
+.sb-i svg:nth-child(2) path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}.sb-i .bat{height:13px}
+.igbar{display:flex;justify-content:space-between;align-items:center;padding:4px 18px 12px;color:#fff}
+.igbar b{font:700 1.2rem -apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;gap:6px}
+.igbar .chev{width:10px;height:6px}
+.igbar span{display:flex;gap:18px}.igbar span svg{width:24px;height:24px}
+.homebar{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:36%;height:5px;border-radius:3px;background:rgba(255,255,255,.85)}
+.pf{padding:0 16px 12px}.bio{padding:0 16px 14px}.hls{padding:4px 16px 16px}
+
+/* emboss / deboss: a cotton-paper relief lit from the top left; rules pressed in, type and cards pressed lightly */
+section{border-top:1px solid rgba(60,40,30,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.order li{border-bottom:1px solid rgba(60,40,30,.10);box-shadow:0 1px 0 rgba(255,255,255,.85)}
+h1,h2,.order li b,.role{text-shadow:0 1px 0 rgba(255,255,255,.9),0 -.5px 0 rgba(60,30,20,.12)}
+p,.cap{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.note{background:rgba(255,255,255,.35);box-shadow:inset 1px 1px 2px rgba(60,30,20,.10),inset -1px -1px 1px rgba(255,255,255,.9)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(60,30,20,.10)}
+.btn.solid{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(60,10,16,.25)}
+.post img,.hlc img,.pp img{box-shadow:0 0 0 1px rgba(60,30,20,.10),0 1px 0 1px rgba(255,255,255,.8),0 10px 24px -12px rgba(60,10,16,.35)}
+.tabs{border-bottom:1px solid rgba(60,40,30,.10);box-shadow:0 1px 0 rgba(255,255,255,.8)}
+.hero .mono,.hero .eyebrow,footer .mono{text-shadow:none}
+
+/* silver frame; no status bar (the Dynamic Island stays, it is the hardware) */
+.phone{background:linear-gradient(145deg,#f4f4f5 0%,#c9cacd 16%,#e9e9eb 34%,#b9babd 52%,#ececee 72%,#c3c4c7 88%,#f6f6f7 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 3px rgba(120,122,128,.45),0 2px 4px rgba(0,0,0,.12),0 40px 80px rgba(60,10,16,.22)}
+.phone i{background:linear-gradient(90deg,#a9aaae,#eeeef0)}.phone .btn-p{background:linear-gradient(270deg,#a9aaae,#eeeef0)}
+.sb{height:50px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="deboss" x="-10%" y="-10%" width="125%" height="130%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#430208" flood-opacity="1"/><feComposite in2="SourceAlpha" operator="in" result="face"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="bl"/><feOffset in="bl" dx="1.4" dy="1.8" result="sbl"/>
+<feComposite in="SourceAlpha" in2="sbl" operator="out" result="inner"/><feFlood flood-color="#0d0001" flood-opacity=".8"/><feComposite in2="inner" operator="in" result="innerc"/>
+<feOffset in="SourceAlpha" dx=".9" dy="1.1" result="o"/><feComposite in="o" in2="SourceAlpha" operator="out" result="lip"/><feGaussianBlur in="lip" stdDeviation=".35" result="lipb"/>
+<feFlood flood-color="#ff9e92" flood-opacity=".42"/><feComposite in2="lipb" operator="in" result="lipc"/>
+<feMerge><feMergeNode in="face"/><feMergeNode in="innerc"/><feMergeNode in="lipc"/></feMerge></filter></defs></svg>
+<header class="hero grain">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow" style="color:var(--ivory)">Instagram · The launch grid</span>
+      <span class="mono" style="color:var(--ivory)">Simply: RAGA · Estd. 2026</span>
+    </div>
+    <img class="hero-logo" src="img/brand/lockup.png" alt="Rayghar — The House of Elsewhere. A world beyond the ordinary. Simply: RAGA, Estd. 2026">
+    <div class="hero-line"><span>Invite only</span><span>Music</span><span>Culture</span><span>Connection</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Grid actions">
+  <div class="wrap">
+    <span class="eyebrow">The grid · 9 posts</span>
+    <div class="acts"><a class="btn" href="brand/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9"/></svg>Brand identity</a>
+    <a class="btn" href="full/rayghar-grid-all.zip" download><svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Download all</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="grid"></div>
+</main>
+
+<footer class="wine-card">
+  <div class="wrap">
+    <img class="deboss" src="img/brand/wordmark.png" alt="Rayghar">
+    <span class="mono" style="color:var(--ivory)">A world beyond the ordinary.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DL='<svg viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>';
+const CP='<svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>';
+const SETS={
+ grid:{
+  title:'The logo, then <em>the house.</em>',
+  intro:'Nine posts. The three logo posts are pinned, so the full Rayghar logo stays on top of the profile (pin 01, then 02, then 03). The six after it are all about the house, before any event. No dates, no venues, no way in yet: the grid builds anticipation and gives nothing away.',
+  bio:'The House of Elsewhere · Sydney<br>Invite only.<br>Music | Culture | Connection',
+  phases:[['01 – 03','The logo',''],['04 – 09','The house','']],
+  posts:[
+   ['01','Logo · right piece','Rayghar.'],
+   ['02','Logo · centre piece','Sydney.'],
+   ['03','Logo · left piece','Not for everyone.'],
+   ['04','Coming soon','Sydney, watch this space.'],
+   ['05','The Door','The only sign Rayghar ever puts up.'],
+   ['06','The company','Friends bailed? Don\'t cancel. Half the house walked in alone, and none of them walked out that way. Come as one. Go home with your tribe.'],
+   ['07','The sound','Afro. House. Techno. Electronic. Bollywood. International and commercial. And an experience of Elsewhere.'],
+   ['08','The floor','Come as you are. The rest takes care of itself.'],
+   ['09','The invitation','The Door opens soon.']
+  ]}
+};
+const HL=[['haveli','XIV Haveli'],['rooftop','XV Rooftop'],['cellar','XVI Cellar'],['harbour','XVII Harbour'],['garden','XVIII Garden']];
+const PINI='<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const capHTML=s=>esc(s).replace(/\[(.+?)\]/g,'<span class="ph">[$1]</span>');
+function render(id){
+  const S=SETS[id], n=S.posts.length, PIN=['03','02','01'], P=[...PIN.map(k=>S.posts.find(p=>p[0]===k)),...[...S.posts].reverse().filter(p=>!PIN.includes(p[0]))];
+  document.getElementById(id).innerHTML=`
+  <section>
+   <div class="lay">
+    <div class="phone" aria-label="How the profile grid looks on an iPhone">
+     <i class="btn-a"></i><i class="btn-v1"></i><i class="btn-v2"></i><i class="btn-p"></i>
+     <div class="screen">
+      <div class="sb"><span class="island" aria-hidden="true"></span></div>
+      <div class="igbar"><b>rayghar <svg viewBox="0 0 10 6" class="chev"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></b><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+      <div class="pf"><span class="avs"><img class="av" src="img/brand/profile.jpg?v=20" alt=""><img class="av av2" src="img/brand/profile-white.jpg?v=1" alt=""></span><div><b>Rayghar</b><div class="stats"><span><strong>${n}</strong> posts</span><span><strong>[—]</strong> followers</span></div></div></div>
+      <div class="bio">${S.bio}</div>
+      <div class="hls">${HL.map(([k,t])=>`<div><img src="img/highlights/${k}.jpg?v=14" alt=""><span>${t}</span></div>`).join('')}</div>
+      <div class="grid">${P.map(p=>`<div class="cell">${PIN.includes(p[0])?PINI:''}<img src="img/${id}/${p[0]}.jpg?v=28" alt="Post ${p[0]}, ${esc(p[1])}${PIN.includes(p[0])?', pinned':''}" loading="lazy"></div>`).join('')}</div>
+      <div class="homebar" aria-hidden="true"></div>
+     </div>
+    </div>
+    <div class="order">
+      <h2 style="margin-top:0">The grid</h2>
+      <p style="margin-top:16px">${S.intro}</p>
+      ${S.phases.map(([r,t,d])=>`<div class="phase"><span class="mono">${r}</span><ol>${S.posts.filter(p=>{const [a,b]=r.split(' – ');return p[0]>=a&&p[0]<=b}).map(p=>`<li><span>${p[0]}</span><span><b>${esc(p[1])}</b></span></li>`).join('')}</ol>${d?`<p class="note">${esc(d)}</p>`:''}</div>`).join('')}
+    </div>
+   </div>
+  </section>
+  <section>
+   <div class="bar"><div><span class="eyebrow">The posts · 2160 × 2700</span><h2>Download and <em>copy.</em></h2></div>
+   <a class="btn solid" href="full/rayghar-${id}-all.zip" download>${DL}All ${n} images (.zip)</a></div>
+   <p style="margin-top:14px">In the same order as the grid preview: the three pinned logo posts first, then the newest, post ${S.posts[n-1][0]}.</p>
+   <div class="posts">${P.map(p=>`
+    <article class="post">
+      <img src="img/${id}/${p[0]}.jpg?v=28" alt="Post ${p[0]}, ${esc(p[1])}" loading="lazy">
+      <div class="hd"><span class="role">${esc(p[1])}</span><span class="mono">Post ${p[0]}</span></div>
+      <p class="cap">${capHTML(p[2])}</p>
+      <div class="acts">
+        <a class="btn" href="full/${id}/rayghar-${id}-${p[0]}.jpg?v=28" download="rayghar-${id}-${p[0]}.jpg">${DL}Image</a>
+        <button class="btn" type="button" data-cap="${esc(p[2]).replace(/"/g,'&quot;')}">${CP}Copy caption</button>
+      </div>
+    </article>`).join('')}</div>
+  </section>`;
+}
+render('grid');
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-cap]'); if(!b)return;
+  const txt=b.getAttribute('data-cap');
+  try{await navigator.clipboard.writeText(txt)}catch{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  say('Caption copied');
+});
+</script>
+</body>
+</html>

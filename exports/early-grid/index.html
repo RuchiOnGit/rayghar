@@ -1,0 +1,161 @@
+<title>Rayghar First Nine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wdth,wght@62..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<style>
+/* Layout: one dark room. The phone (how the grid lands) beside the posting order, then each post at full size with its caption, then where the photos came from. Single committed dark look, like the brand book. */
+:root{
+  --wine:#5C0108; --ink:#0F090A; --ink-2:#1A1012; --ivory:#F4ECDE; --ivory-2:#D9CDBD; --muted:#9C8F84; --gold:#AE8C5A; --line:rgba(244,236,222,.14);
+  --f-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --f-caps:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-body:"Newsreader",Georgia,serif;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--ivory);font-family:var(--f-body);font-size:18px;font-weight:380;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:var(--f-display);font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:14px 0 0;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,6.2rem)} h2{font-size:clamp(2.1rem,4.5vw,3.3rem)}
+h1 em,h2 em{font-style:italic}
+p{margin:0;max-width:62ch;color:var(--ivory-2)}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+header{padding-block:88px 64px}
+header p{margin-top:22px;font-size:1.15rem}
+
+/* phone + order */
+.lay{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:64px;align-items:start}
+.phone{background:#000;border-radius:40px;padding:26px 10px 12px;box-shadow:0 0 0 1px var(--line),0 40px 80px rgba(0,0,0,.5);max-width:100%}
+.pf{display:flex;gap:18px;align-items:center;padding:0 10px 14px}
+.av{width:74px;height:74px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 40%,#7A0611,var(--wine));box-shadow:0 0 0 2px #000,0 0 0 3px var(--gold);display:grid;place-items:center;overflow:hidden}
+.av img{width:86%}
+.pf b{font:600 .95rem -apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+.stats{display:flex;gap:16px;margin-top:4px;font:400 .8rem -apple-system,"Helvetica Neue",Arial,sans-serif;color:#ddd}
+.stats strong{color:#fff;font-weight:600}
+.bio{padding:0 10px 16px;font:400 .82rem/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#e8e8e8}
+.bio .lk{color:#e0c9a6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.cell{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink-2);min-width:0}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell svg{position:absolute;top:6px;right:6px;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.order{display:flex;flex-direction:column;gap:30px}
+.order ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.order li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.order li span:first-child{font-family:var(--f-mono);font-size:.8rem;color:var(--gold);letter-spacing:.08em}
+.order li b{font-family:var(--f-caps);font-variation-settings:"wdth" 70;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:var(--ivory)}
+.order li em{color:var(--muted);font-style:italic}
+
+/* posts */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px;margin-top:44px}
+.post{display:flex;flex-direction:column;gap:14px;min-width:0}
+.post img{width:100%;aspect-ratio:4/5;display:block;box-shadow:0 0 0 1px var(--line)}
+.post .hd{display:flex;justify-content:space-between;gap:12px}
+.post .cap{font-size:.98rem;line-height:1.5}
+.post .role{font-family:var(--f-caps);font-variation-settings:"wdth" 70;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;color:var(--ivory)}
+
+/* sources */
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:36px}
+.src ul{list-style:none;margin:0;padding:0}
+.src li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.src a{color:var(--ivory);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.src a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.recipe{display:grid;gap:14px}
+.recipe div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+footer{padding-block:48px 72px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .lay{grid-template-columns:minmax(0,1fr);gap:48px}
+  .phone{margin:0 auto;width:100%;max-width:430px}
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .src{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .posts{grid-template-columns:minmax(0,1fr)}
+  .recipe div{grid-template-columns:minmax(0,1fr);gap:4px}
+  section{padding-block:56px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Rayghar · Instagram launch</span>
+    <h1>The first <em>nine.</em></h1>
+    <p>Nine posts that open the House of Elsewhere before its first night. The top row is pinned (the brand, the philosophy, coming soon); the six below build the world of the house (the company, the Door, the guests, the night, the floor, the invitation). No dates, venues, events or entry process: anticipatory posts that introduce Rayghar before anything is announced. Stock photography of real crowds, regraded into one wine-and-ink look so it reads as Rayghar's own.</p>
+  </header>
+
+  <section>
+    <div class="lay">
+      <div class="phone" aria-label="Profile grid preview">
+        <div class="pf">
+          <div class="av" aria-hidden="true"><span style="font:italic 400 2.3rem/1 var(--f-display);color:var(--ivory);margin-top:-4px">R</span></div>
+          <div>
+            <b>rayghar</b>
+            <div class="stats"><span><strong>9</strong> posts</span><span><strong>[—]</strong> followers</span></div>
+          </div>
+        </div>
+        <div class="bio">The House of Elsewhere.<br>A world beyond the ordinary.<br>Sydney · By invitation<br><span class="lk">Opening soon</span></div>
+        <div class="grid" id="phoneGrid"></div>
+      </div>
+
+      <div class="order">
+        <div>
+          <span class="eyebrow">Posting order</span>
+          <h2>Post from the <em>bottom up.</em></h2>
+          <p style="margin-top:18px">Instagram shows the newest post first, so the grid is built backwards. Post 09 goes up first and 04 last; then 01 to 03, pinned in reverse so 01 sits top-left. The profile grid crops each 4:5 post to 3:4, so every post keeps its type inside the centre.</p>
+        </div>
+        <ol id="orderList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The posts · 1080 × 1350</span>
+    <h2>Each post, <em>with its caption.</em></h2>
+    <p style="margin-top:18px">Captions are short and carry no hashtags; the House doesn't ask to be found.</p>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Photography</span>
+    <h2>Stock, <em>made ours.</em></h2>
+    <div class="src">
+      <div>
+        <p>All photos are from Unsplash under the Unsplash License (free for commercial use, no credit required). Premium Unsplash+ images were left out. Replace them with commissioned photos from Rayghar's own nights once they exist.</p>
+        <ul id="srcList" style="margin-top:24px"></ul>
+      </div>
+      <div class="recipe">
+        <div><span class="mono">Crop</span><p>4:5 at 1080 × 1350, subject kept clear of the 3:4 grid crop.</p></div>
+        <div><span class="mono">Colour</span><p>One grade for every photo: tones mapped from ink through oxblood and wine to ivory, with a third of each photo's own colour kept, so the nine read as one set.</p></div>
+        <div><span class="mono">Tone</span><p>Crushed blacks with oxblood in the shadows, highlights warmed toward ivory.</p></div>
+        <div><span class="mono">Texture</span><p>Red halation around highlights, a soft vignette and film grain on every post, type included.</p></div>
+        <div><span class="mono">System</span><p>Same hairline frame, numbered label and footer on every post. Photo posts put their words in one slot, bottom-left. The three type posts (01, 05, 09) sit on wine and run corner to corner.</p></div>
+        <div><span class="mono">Type</span><p>Bodoni Moda for lines, Archivo condensed caps for names, IBM Plex Mono for numbers, Newsreader for sentences, as in the brand book.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><p class="mono">Rayghar · Instagram first nine · December 2026</p></footer>
+</div>
+
+<script>
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-2 1-3.5 3.5L16 18l-1.5 1.5-4-4L5 21l-1-1 5.5-5.5-4-4L7 9l5.5.5L16 6z"/></svg>';
+const POSTS=[
+ {n:"01",role:"The house · pinned",cap:"Rayghar. The House of Elsewhere. Sydney, by invitation."},
+ {n:"02",role:"The philosophy · pinned",cap:"A world beyond the ordinary. Not a venue, not a club, not a ticket. A private house in Sydney, open only to the people it invites."},
+ {n:"03",role:"Coming soon · pinned",cap:"Elsewhere is almost here. Sydney, watch this space."},
+ {n:"04",role:"The company",cap:"Raise one to Elsewhere. The house is the people in it."},
+ {n:"05",role:"The Door",cap:"One way in. The Door is the only sign Rayghar puts up: this way to Elsewhere."},
+ {n:"06",role:"The guests",cap:"The right people. The right place. The right night."},
+ {n:"07",role:"The night",cap:"Some nights are different. You will know it when you are inside one."},
+ {n:"08",role:"The floor",cap:"Arrive as yourself. Leave from Elsewhere."},
+ {n:"09",role:"The invitation",cap:"Not everyone gets in. The Door opens soon."}
+];
+const ORDER=[["09","The invitation","post first"],["08","The floor",""],["07","The night",""],["06","The guests",""],["05","The Door",""],["04","The company",""],["03","Coming soon","pin"],["02","The philosophy","pin"],["01","The house","pin last, sits top-left"]];
+const SRC=[["Archway dancer","02","v1IFgY_H8qg"],["Crowd dancing, flash","03","WQilBPUcj44"],["Two glasses raised at the bar","04","qqYUxX6HJ4I"],["Hands up at sunset","06","nYXTc5YANs8"],["Hands up under stage lights","07","7KE9owtQCUA"],["Dancer mid-song, black and white","08","2Dupw3OzAms"],["Sydney skyline at night","09","N-C24KTKv04"]];
+const g=document.getElementById("phoneGrid");
+POSTS.forEach((p,i)=>{g.insertAdjacentHTML("beforeend",`<div class="cell"><img src="post-${p.n}.jpg" alt="Post ${p.n}, ${p.role}" loading="lazy">${i<3?PIN:""}</div>`)});
+document.getElementById("posts").innerHTML=POSTS.map(p=>`<article class="post"><img src="post-${p.n}.jpg" alt="Post ${p.n}, ${p.role}" loading="lazy"><div class="hd"><span class="role">${p.role}</span><span class="mono">Nº ${p.n}</span></div><p class="cap">${p.cap}</p></article>`).join("");
+document.getElementById("orderList").innerHTML=ORDER.map(([n,t,note],i)=>`<li><span>${String(i+1).padStart(2,"0")} → ${n}</span><span><b>${t}</b>${note?` <em>· ${note}</em>`:""}</span></li>`).join("");
+document.getElementById("srcList").innerHTML=SRC.map(([t,n,id])=>`<li><a href="https://unsplash.com/photos/${id}">${t}</a><span class="mono">Post ${n}</span></li>`).join("");
+</script>
